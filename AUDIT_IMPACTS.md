@@ -77,6 +77,9 @@ number that actually matters.
 | Chumphon–Ranong Rail Link | Build the rail link | 0 | 0.00 | 0.0 | 0.00 | 0.0 | 0.0 | not on the desk in this run (coalition, timing or prerequisite) |
 | Chumphon–Ranong Rail Link | Commission a feasibility study | 0 | 0.00 | 0.0 | 0.00 | 0.0 | 0.0 | not on the desk in this run (coalition, timing or prerequisite) |
 | Chumphon–Ranong Rail Link | Leave the corridor alone | 0 | 0.00 | 0.0 | 0.00 | 0.0 | 0.0 | not on the desk in this run (coalition, timing or prerequisite) |
+| Double-Track Railway, Phase 2 | All six routes: the South, the North and the lower Northeast | +1 | +0.01 | +0.6 | -0.03 | +0.2 | 0.0 |  |
+| Double-Track Railway, Phase 2 | The three southern routes now, the rest in principle | +1 | +0.01 | +0.2 | -0.01 | +0.2 | 0.0 |  |
+| Double-Track Railway, Phase 2 | Leave it to the next budget | 0 | 0.00 | 0.0 | 0.00 | 0.0 | 0.0 | **no measurable effect** |
 | Northeast HSR — Bangkok–Nong Khai (Phase 2) | Fund Phase 2 and accelerate | +18 | +0.04 | +1.2 | +0.02 | -0.1 | 0.0 |  |
 | Northeast HSR — Bangkok–Nong Khai (Phase 2) | Finish Phase 1, defer Phase 2 | +1 | +0.01 | +0.3 | -0.01 | 0.0 | 0.0 |  |
 | Northeast HSR — Bangkok–Nong Khai (Phase 2) | Renegotiate financing terms with Beijing | +1 | +0.02 | +0.9 | -0.06 | -0.1 | 0.0 |  |
@@ -184,7 +187,7 @@ number that actually matters.
 | Cabinet has a 400-billion-baht emergency borrowing decree on the table | Issue the decree: 200 billion of relief now, 200 billion for the energy transition | 0 | 0.00 | 0.0 | 0.00 | 0.0 | default |
 | Cabinet has a 400-billion-baht emergency borrowing decree on the table | Borrow 200 billion for relief only | +3 | -0.00 | -0.9 | +0.11 | -0.4 |  |
 | Cabinet has a 400-billion-baht emergency borrowing decree on the table | No decree: manage the shock inside the budget | +15 | +0.02 | -1.9 | +0.24 | -1.3 |  |
-| The Constitutional Court upholds the energy decree, 7–2 | Spend it as planned: buses, solar roofs, EV loans and the grid | 0 | 0.00 | 0.0 | 0.00 | 0.0 | default |
+| The Constitutional Court upholds the energy decree, 7–2 | Spend it as planned: solar, vehicle trade-ins, buses and the grid | 0 | 0.00 | 0.0 | 0.00 | 0.0 | default |
 | The Constitutional Court upholds the energy decree, 7–2 | Redirect it to another round of cash relief | -7 | -0.02 | +0.0 | +0.01 | +0.3 |  |
 | The Constitutional Court upholds the energy decree, 7–2 | Leave the second tranche unborrowed | +3 | -0.00 | -0.9 | +0.11 | -0.4 |  |
 | Fourth revision of the Bangkok comprehensive plan takes effect | Note the plan and let the pipeline run | 0 | 0.00 | 0.0 | 0.00 | 0.0 | default |
@@ -208,7 +211,8 @@ number that actually matters.
 | EGAT wants a ruling on data-centre power as requests pass 850 MW | Let them queue for a standard connection | -77 | -0.14 | -0.1 | -0.93 | +1.2 |  |
 | Data centres want a discount on power; households want them to pay | Charge the cost: 5 to 6 baht a unit, and the deposit | 0 | 0.00 | 0.0 | 0.00 | 0.0 | default |
 | Data centres want a discount on power; households want them to pay | Match Johor: a discounted digital tariff, EGAT absorbs the difference | +33 | +0.08 | +0.2 | +0.49 | -0.9 |  |
-| Data centres want a discount on power; households want them to pay | Direct renewable contracts: open the 2,000 MW pilot | 0 | 0.00 | 0.0 | 0.00 | 0.0 |  |
+| Data centres want a discount on power; households want them to pay | Direct renewable contracts: lift the 2,000 MW cap for all industry | 0 | 0.00 | 0.0 | 0.00 | 0.0 |  |
+| Data centres want a discount on power; households want them to pay | Both: charge the cost, and lift the cap on direct contracts | 0 | 0.00 | 0.0 | 0.00 | 0.0 |  |
 | Washington asks about ByteDance's 842-billion-baht build-out | Ring-fence it: Thai data stays in Thailand, independent audit, no frontier chips | 0 | 0.00 | 0.0 | 0.00 | 0.0 | default |
 | Washington asks about ByteDance's 842-billion-baht build-out | A Thai investment decision, not Washington's | -7 | +0.01 | -0.0 | +0.04 | +0.6 |  |
 | Washington asks about ByteDance's 842-billion-baht build-out | Order a national-security review of the sites | -13 | -0.07 | +0.1 | -0.57 | -0.5 |  |

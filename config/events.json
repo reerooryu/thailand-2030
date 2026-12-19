@@ -862,11 +862,11 @@
         "inQuarters": 1
       },
       "blocking": true,
-      "body": "The People's Party argued there was no emergency. On 9 July the Court disagreed, 7–2. The second 200 billion baht can now be borrowed under the 2027 debt plan, at 1.2%. Transport wants 80,000 electric buses, Interior solar roofs for 400,000 households, Finance cheap loans for electric vehicles, Energy a smart grid. The Bank of Thailand has written again about the 70% ceiling.",
+      "body": "The People's Party argued there was no emergency. On 9 July the Court disagreed, 7–2. The second 200 billion baht can now be borrowed under the 2027 debt plan, at 1.2%. Interior wants 50 billion for solar on up to a million homes, at up to 75,000 baht each. Finance wants an 80,000-baht trade-in for old cars and pickups, and discounts on Thai-made electric motorbikes. Transport wants electric buses, Energy a smart grid. The Bank of Thailand has written again about the 70% ceiling.",
       "options": [
         {
           "id": "transition",
-          "label": "Spend it as planned: buses, solar roofs, EV loans and the grid",
+          "label": "Spend it as planned: solar, vehicle trade-ins, buses and the grid",
           "opinion": {
             "Others": 1,
             "Democrat": -1
@@ -1493,7 +1493,7 @@
       },
       "scriptedQuarter": 6,
       "blocking": true,
-      "body": "A 100 MW hall draws the electricity of about thirteen million people. The ERC has drafted a data-centre tariff of 5 to 6 baht a unit, against 3 to 4 for households, with a deposit of 4.5 million baht per megawatt refunded as the load arrives. Johor offers less. A 2,000 MW pilot would let operators contract renewable power directly.",
+      "body": "A 100 MW hall draws the electricity of about thirteen million people. The ERC has drafted a data-centre tariff of 5 to 6 baht a unit, against 3 to 4 for households, with a deposit of 4.5 million baht per megawatt refunded as the load arrives. Johor offers less. Operators can already contract renewable power directly in a 2,000 MW pilot, and the cap could be lifted for all industry.",
       "options": [
         {
           "id": "cost",
@@ -1542,7 +1542,7 @@
         },
         {
           "id": "green",
-          "label": "Direct renewable contracts: open the 2,000 MW pilot",
+          "label": "Direct renewable contracts: lift the 2,000 MW cap for all industry",
           "requiresFlags": [
             "pdp_renewables"
           ],
@@ -1566,6 +1566,35 @@
             "dc_green_power"
           ],
           "flavour": "The hyperscalers' own climate pledges do the selling. Solar and wind get a buyer that pays on time."
+        },
+        {
+          "id": "both",
+          "label": "Both: charge the cost, and lift the cap on direct contracts",
+          "requiresFlags": [
+            "pdp_renewables"
+          ],
+          "lockedNote": "Needs the renewables pathway in the Power Development Plan.",
+          "opinion": {
+            "People's": 3,
+            "Democrat": 3,
+            "Kla Tham": 1,
+            "Others": 1
+          },
+          "effects": {
+            "fdiSignal": 0.12,
+            "reformIndex": 3,
+            "capitalSpend": 0.04,
+            "approvalBoost": 2
+          },
+          "shock": {
+            "investment": 0.07,
+            "quarters": 10
+          },
+          "sets": [
+            "dc_tariff_cost",
+            "dc_green_power"
+          ],
+          "flavour": "Households keep their cheap first units, the halls pay what they cost, and any of them can sign a solar farm instead. A few marginal projects still go to Johor."
         }
       ]
     },
@@ -2423,7 +2452,7 @@
       },
       "scriptedQuarter": 5,
       "blocking": true,
-      "body": "The US Trade Representative opens an investigation into Chinese components routed through Thai factories to dodge American duties. Electronics are Thailand's largest export to the US, its biggest single market. The letter asks what Bangkok intends to do about it.",
+      "body": "Washington's Section 301 investigation finds \"excess capacity\" in Thai factories, much of it Chinese-owned and assembling Chinese components for the American market. USTR proposes an 18% tariff ceiling for Thai goods, on condition that Bangkok acts. Electronics are Thailand's largest export to the US, its biggest single market. The reciprocal trade agreement waits on the answer.",
       "shock": {
         "gap": -0.2,
         "quarters": 99

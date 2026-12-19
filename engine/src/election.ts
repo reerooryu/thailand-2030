@@ -177,6 +177,10 @@ const REGIONAL: { flags: string[]; any?: boolean; regions?: string[]; provinces?
   { flags: ['deep_south_dialogue'], regions: ['deepsouth'], d: 0.05 },
   { flags: ['deep_south_security'], regions: ['deepsouth'], d: -0.08 },
   { flags: ['deep_south_security'], regions: ['deepsouth'], party: OTH, d: 0.10 },
+  // Double track: the South gets its line to the border, the North and
+  // lower Northeast theirs if all six routes go ahead.
+  { flags: ['double_track_south'], regions: ['south'], d: 0.03 },
+  { flags: ['double_track_north'], regions: ['north', 'northeast'], d: 0.02 },
   // The Land Bridge's two provinces, either way.
   { flags: ['land_bridge_live'], provinces: ['cpn', 'rng'], d: 0.04 },
   // Electoral integrity enforced. The canvassers stop being paid, and

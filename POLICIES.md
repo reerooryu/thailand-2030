@@ -63,13 +63,14 @@ Every card and every fiscal event was checked against the money it represents (G
 
 ## The rail cards, and conditional unlocks
 
-Three transport projects, plus two successor cards that only exist if something else dies first. This required a **flag system**: cards declare `requires`, options declare `sets` and `clears`, and the agenda resolver iterates to a fixed point so a cancellation and its successor can both resolve in one session.
+Four transport projects, plus two successor cards that only exist if something else dies first. This required a **flag system**: cards declare `requires`, options declare `sets` and `clears`, and the agenda resolver iterates to a fixed point so a cancellation and its successor can both resolve in one session.
 
 | Card | Detail | Fiscal |
 |---|---|---|
 | **Northeast HSR Phase 2** | Nakhon Ratchasima–Nong Khai, 357 km, 341bn baht, built 2027–31, connects to the China–Laos line. Phase 1 already slipped a year. | +0.40% GDP/yr, ramped |
 | **Eastern HSR (3-airport)** | Eight years late, **21.8bn baht sunk** (9.8bn public, on expropriation and utility relocation), concession facing a termination review. U-Tapao forecasts cut, Makkasan drainage unresolved, financing unclosable. | +0.14%, ramped |
 | **Chumphon–Ranong Rail** | *Unlocks only if the Land Bridge is scrapped.* Rail-only link, no deep-sea ports, doesn't require persuading shippers to abandon Malacca. | +0.08% |
+| **Double-Track Phase 2** | Six metre-gauge routes, about 300bn baht. The three southern ones (Chumphon–Padang Besar, 504 km, 106.8bn) were approved in September 2026; the North and lower Northeast routes are approved in principle only. Little opens before 2030. Southern routes move southern votes, all six also the North and Northeast. | +0.07% south, +0.19% all six, ramped |
 | **EEC Conventional Rail** | *Unlocks only if the Eastern HSR concession is terminated.* Double-track electrified to U-Tapao. Lands inside the term. | +0.08% |
 
 The Northeast HSR completion date is 2030 — precisely the end of the run. The ribbon, if there is one, belongs to whoever wins the next election.

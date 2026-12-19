@@ -96,7 +96,7 @@
       "name": "OECD Accession",
       "ministry": "pm office",
       "type": "structural_reform",
-      "briefing": "Thailand submitted its Initial Memorandum in December 2025 and is in technical review. Accession means alignment on competition policy, state enterprise governance, anti-corruption, investment openness and corporate governance. The most demanding reform programme on offer. Almost no fiscal cost. Nothing delivers inside one term.",
+      "briefing": "Thailand submitted its Initial Memorandum in December 2025. Technical review by 25 OECD committees runs through 2027, and the government's target is membership in 2028. Accession means alignment on competition policy, state enterprise governance, anti-corruption, investment openness and corporate governance. The most demanding reform programme on offer. Almost no fiscal cost. Even on schedule, the gains arrive after the count: membership is a certificate, and the reforms behind it take years to show in productivity.",
       "options": [
         {
           "id": "accelerate",
@@ -885,7 +885,7 @@
       "name": "VAT Reform",
       "ministry": "finance",
       "type": "revenue",
-      "briefing": "VAT has sat at 7% for three decades against a statutory 10%. Finance's path: 8.5% in 2028, 10% in 2030 (the 7% has always been a royal decree, renewed by every government, so the second step will be a decision of its own), plus 1 baht/litre fuel excise from 2027, for revenue of 15.1% of GDP and a sub-3% deficit by FY2029. Each point is about 0.55% of GDP. Tax multiplier -1.125, the largest. The Revenue Mobilisation Package raises about two-thirds as much.",
+      "briefing": "VAT has sat at 7% for three decades against a statutory 10%. The 7% is a royal decree that every government renews. The 2025 fiscal plan put it at 8.5% in 2028 and 10% in 2030, plus 1 baht/litre fuel excise from 2027, for revenue of 15.1% of GDP and a sub-3% deficit by FY2029. In December 2026 Finance dropped the 2028 step: revenue beat target, and the new plan reaches a sub-3% deficit at 7%, with a tax scenario held in reserve. Each point is about 0.55% of GDP. Tax multiplier -1.125, the largest. The Revenue Mobilisation Package raises about two-thirds as much.",
       "options": [
         {
           "id": "hold",
@@ -898,7 +898,7 @@
             "People's": 0.0,
             "Democrat": -0.4
           },
-          "flavour": "The thirty-fourth consecutive year of the temporary reduction."
+          "flavour": "The thirty-fourth consecutive year of the temporary reduction, and Finance's own choice in December 2026."
         },
         {
           "id": "phased",
@@ -918,7 +918,7 @@
             "Others": 0.1,
             "Kla Tham": -0.5
           },
-          "flavour": "The published plan. Half the revenue arrives after the next election.",
+          "flavour": "The 2025 plan, before Finance shelved it. Half the revenue arrives after the next election.",
           "sets": [
             "revenue_secured",
             "vat_raised"
@@ -1435,6 +1435,76 @@
             "Kla Tham": -0.4
           },
           "flavour": "Two cancellations in the same region. The South will remember."
+        }
+      ]
+    },
+    {
+      "id": "double_track_phase2",
+      "name": "Double-Track Railway, Phase 2",
+      "ministry": "transport",
+      "type": "infrastructure",
+      "briefing": "Six routes and about 300 billion baht to finish doubling the metre-gauge network. Three are ready: Chumphon–Surat Thani, Surat Thani–Hat Yai and Hat Yai–Padang Besar, 504 km to the Malaysian border for 106.8 billion baht over seven to eight years, from the regular budget, with Thai-built trains to run on them. The other three, Pak Nam Pho–Den Chai, Den Chai–Chiang Mai and Thanon Chira–Ubon Ratchathani, still need feasibility work. Far cheaper per kilometre than high-speed rail, and it carries freight. Little of it opens before 2030.",
+      "options": [
+        {
+          "id": "all",
+          "label": "All six routes: the South, the North and the lower Northeast",
+          "requiresLegislation": true,
+          "effects": {
+            "capitalSpend": 0.19,
+            "approvalBoost": 2
+          },
+          "lag": {
+            "capacityQuarters": 16
+          },
+          "rampQuarters": 4,
+          "fit": {
+            "Pheu Thai": 0.5,
+            "Others": 0.4,
+            "Democrat": 0.3,
+            "Kla Tham": 0.3,
+            "People's": 0.2
+          },
+          "flavour": "Every region gets a groundbreaking. Most of the track lands after 2030, and the bill lands now.",
+          "maximal": true,
+          "sets": [
+            "double_track_south",
+            "double_track_north"
+          ]
+        },
+        {
+          "id": "south",
+          "label": "The three southern routes now, the rest in principle",
+          "requiresLegislation": true,
+          "effects": {
+            "capitalSpend": 0.07,
+            "approvalBoost": 1
+          },
+          "lag": {
+            "capacityQuarters": 16
+          },
+          "rampQuarters": 4,
+          "fit": {
+            "Democrat": 0.4,
+            "Others": 0.4,
+            "Kla Tham": 0.2,
+            "Pheu Thai": 0.1,
+            "People's": 0.1
+          },
+          "flavour": "What the cabinet approved at its Songkhla meeting in September 2026. Freight to Padang Besar by 2033.",
+          "sets": [
+            "double_track_south"
+          ]
+        },
+        {
+          "id": "defer",
+          "label": "Leave it to the next budget",
+          "effects": {},
+          "fit": {
+            "People's": 0.1,
+            "Democrat": -0.3,
+            "Others": -0.2
+          },
+          "flavour": "Single track south of Chumphon for another decade. The passing loops do the work."
         }
       ]
     },
