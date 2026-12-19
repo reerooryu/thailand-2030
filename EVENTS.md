@@ -74,11 +74,12 @@ This one is the design's FX thesis arriving as a political demand rather than an
 
 **Energy shock** — 9%/quarter hazard. Cap fuel prices (approval +7, permanent expectation), targeted transport subsidy, or let it pass through (approval −8, and correct). Grounded in the April 2026 shock already in the data.
 
-**Shocks that happen whatever you answer (November 2026).** Until now only the 2026 flood moved the economy by itself; every other crisis was free if ignored, and answering it was a stimulus. Events can now carry a shock that lasts several quarters (`shock: {gap, investment, energy, quarters}`; `energy` is added to raw food and energy inflation), and an answer can scale it (`shockScale`):
+**Shocks that happen whatever you answer (November 2026).** Until now only the 2026 flood moved the economy by itself; every other crisis was free if ignored, and answering it was a stimulus. Events can now carry a shock that lasts several quarters (`shock: {gap, investment, energy, quarters, decay}`; `energy` is added to raw food and energy inflation, and `decay` makes each quarter that much smaller than the one before), and an answer can scale it (`shockScale`):
 
 | Event | Shock | How the answers change it |
 |---|---|---|
-| Hormuz closed (Q1) | energy +10 pts, gap −0.9, investment −0.3, for 4 quarters | reserves and margin caps: energy ×0.6, output ×0.7. Co-payment credits leave pump prices and the shock as they are |
+| Hormuz closed (Q1) | energy +11 pts, gap −1.0, investment −0.3, fading by a fifth each quarter over 8 quarters | reserves and margin caps: energy ×0.6, output ×0.7. Co-payment credits leave pump prices and the shock as they are |
+| AI build-out (Q1) | gap +0.3, investment +1.13 points of GDP, fading by a fifth each quarter over 8 quarters | none: it is news, not a decision |
 | Global energy spike (hazard) | energy +8 pts, gap −0.2, for 4 quarters | price cap: energy ×0.3; targeted subsidy ×0.8 |
 | US tariffs on electronics (Q6) | gap −0.2 every quarter for the rest of the term | concede ×0.25, negotiate ×0.5, refuse ×1 |
 
@@ -94,7 +95,7 @@ While the data-centre load sits on an LNG grid (no renewables pathway and no gre
 
 **The tourism lobby's demand for a weaker baht (Q4)** now does something. Pressing the BOT sets `baht_lean`: the Bank partly complies, letting only 30% of appreciation pressure through instead of 50% and shifting its target down 1.5%. On a well-run line the baht then ends near the IMF's 34.6 instead of about 34.0, which costs about 110–125 USD of headline (111 on the main economymaxx line): tourism gains in baht, and the country loses in dollars.
 
-The Hormuz shock reproduces the April 2026 print: headline CPI goes from deflation to about 5.8% within a year, core to about 2.5%, and the BOT, reacting to core, takes the rate to about 2.8%. On the main economymaxx line, refusing the tariffs costs about 55 USD at the count, letting Hormuz pass through 6, and letting the late energy spike pass through 14 (and, through approval, about 45 seats).
+The Hormuz shock reproduces the 2026 prints (December 2026 recalibration, CALIBRATION.md §15). Played as the government did (strategic reserves), headline CPI peaks at about 3.7% and the BOT holds at 1.00% through 2026, as it did. Ignored, headline peaks at about 4.5% and the BOT, reacting to core, takes the rate to 2.25%. These figures predate the recalibration: On the main economymaxx line, refusing the tariffs costs about 55 USD at the count, letting Hormuz pass through 6, and letting the late energy spike pass through 14 (and, through approval, about 45 seats).
 
 **Debt ceiling warning** — fires above 68.5% of GDP, which every run reaches. Raise the ceiling, consolidate, or note it and proceed.
 

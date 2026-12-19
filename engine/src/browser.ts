@@ -74,7 +74,8 @@ export interface LogEntry { quarter: number; kind: string; text: string; }
  *  scripts/passive_check.ts reports both. Refitted (1.0385 → 1.0472) in
  *  November 2026, after the fiscal block and the BOT rule were corrected and
  *  the Hormuz and tariff events began to move the economy, to keep the passive
- *  term where it was; and again (1.0472 → 1.0484) when the baht began to move, and (→ 1.0190) when potential growth was recalibrated to the BOT's 2.7%, and (→ 1.0182) when the term began from 2026 Q1. */
+ *  term where it was; and again (1.0472 → 1.0484) when the baht began to move, and (→ 1.0190) when potential growth was recalibrated to the BOT's 2.7%, and (→ 1.0182) when the term began from 2026 Q1, and (→ 1.0271) when the December 2026
+ *  recalibration took the cycle out of the starting productivity level. */
 /** Where the term starts: the last full quarter before the first one played,
  *  2026 Q1. Public debt is the PDMO's end-March 2026 figure (66.38% of GDP),
  *  household debt the BOT's Q1 2026 figure (85.9%), the SET its 31 March close.
@@ -86,7 +87,7 @@ export const SET_START = 1448.14;
 /** Baht per dollar, Q1 2026 average (BOT). */
 const BAHT_START = 31.62;
 
-const BASELINE_ALIGN = 1.0182;
+const BASELINE_ALIGN = 1.0271;
 
 /** The baht. An outcome, never a lever (DESIGN §3.4): each quarter the real
  *  exchange rate moves a quarter of the way toward a target set by what
@@ -263,14 +264,41 @@ export class BrowserGame {
   private seed() {
     const P = DATA.panel, S = DATA.supply;
     const g = (c: string, i: number, d = 0) => n((P.series as any)[c]?.[i], d);
+    // NESDC's expenditure components are not seasonally adjusted. GDP is
+    // seeded SA, and the consumption and trade series grow year on year from
+    // the same quarter a year earlier, so their seasons are consistent. But
+    // the investment rate and the investment volumes move quarter on quarter
+    // from the last seeded quarter, and Q1 is a seasonal high: seeding them raw
+    // started every term about half a point of investment too high. Divide
+    // them by average quarterly factors over the two full years in the panel.
+    const seasonal = (num: string, den?: string) => {
+      const f = [0, 0, 0, 0], c = [0, 0, 0, 0];
+      const periods = P.periods as readonly string[];
+      for (let y = 2024; y <= 2025; y++) {
+        const idx = [1, 2, 3, 4].map(q => periods.indexOf(`${y}Q${q}`));
+        if (idx.some(i => i < 0)) continue;
+        const v = idx.map(i => den ? g(num, i) / g(den, i) : g(num, i));
+        const m = v.reduce((a, b) => a + b, 0) / 4;
+        v.forEach((x, k) => { f[k] += x / m; c[k]++; });
+      }
+      return f.map((x, k) => (c[k] ? x / c[k] : 1));
+    };
+    const sInv = seasonal('gfcf_priv_n', 'ngdp'), sPriv = seasonal('gfcf_priv_r'), sPub = seasonal('gfcf_pub_r');
+    const qOf = (i: number) => +String(P.periods[i]).slice(-1) - 1;
     const mk = (i: number): State => ({
       period: P.periods[i], gap: g('gap', i), rgdp: g('rgdp_sa', i),
       potential: g('rgdp_sa', i) / (1 + g('gap', i) / 100),
-      capital: S.K[i], labour: S.L[i], tfp: S.TFP[i],
+      // supply.json's TFP is the Solow residual at ACTUAL output, so it carries
+      // the cycle. Seeding it raw put the +1% gap of early 2026 into potential:
+      // potential jumped a point at the first simulated quarter, the gap fell
+      // from +1.0 to -0.4 with output unchanged, and the term then grew above
+      // potential for two years closing a gap that was never there. Dividing
+      // out the gap makes TFP·K^α·L^(1-α) equal the potential seeded here.
+      capital: S.K[i], labour: S.L[i], tfp: S.TFP[i] / (1 + g('gap', i) / 100),
       potentialGrowthYoy: 2.7, infraPipeline: [], reformStock: 0,
       exportsR: g('exp_r', i), importsR: g('imp_r', i),
-      invPrivR: g('gfcf_priv_r', i), invPubR: g('gfcf_pub_r', i), consR: g('cons_r', i),
-      invRate: g('gfcf_priv_n', i) / g('ngdp', i) * 100,
+      invPrivR: g('gfcf_priv_r', i) / sPriv[qOf(i)], invPubR: g('gfcf_pub_r', i) / sPub[qOf(i)], consR: g('cons_r', i),
+      invRate: g('gfcf_priv_n', i) / g('ngdp', i) * 100 / sInv[qOf(i)],
       cpi: g('cpi', i), cpiCore: g('cpi_core', i),
       cpiYoy: g('cpi_yoy', i), cpiCoreYoy: g('cpi_core_yoy', i),
       policyRate: g('policy_rate', i, 1), realRate: g('real_rate_cpi', i),
@@ -369,7 +397,9 @@ export class BrowserGame {
   /** Shocks from events: the flood, the energy spikes, the tariffs. Each runs
    *  from the quarter its event fires until `until`, and the answer to the
    *  event can scale it (EventOption.shockScale). */
-  shocks: { id: string; until: number; gap: number; investment: number; energy: number }[] = [];
+  /** Live shocks. With `decay`, each quarter after the first is that much
+   *  smaller (a cycle that fades rather than stopping dead). */
+  shocks: { id: string; until: number; gap: number; investment: number; energy: number; start?: number; decay?: number }[] = [];
   /** The baht's real deviation from its starting level, percent (+ = stronger). */
   fx = 0;
   /** One-off money (EventOption.effectsQuarters). Emergency spending sits
@@ -379,6 +409,8 @@ export class BrowserGame {
   temp: Record<string, number> = { capitalSpend: 0, govConsumption: 0, transfers: 0, taxRate: 0 };
   /** One-off effects waiting to be reversed. */
   expiring: { at: number; effects: PolicyEffects }[] = [];
+  /** One-off money approved but not yet paid (EventOption.startsInQuarters). */
+  delayedTemp: { at: number; effects: Record<string, number> }[] = [];
   /** Card effects still to land: capital ramps and later steps. */
   pendingCard: { at: number; cardId: string; effects: PolicyEffects; sets?: string[] }[] = [];
   /** Fiscal stance each card has put in, so a cancellation can remove it. */
@@ -402,7 +434,8 @@ export class BrowserGame {
         const lng = e.shock.energy && this.flags.has('datacentre_grid_guaranteed')
           && !this.flags.has('pdp_renewables') && !this.flags.has('dc_green_power') ? 1.15 : 1;
         this.shocks.push({ id: e.id, until: this.quarter + (e.shock.quarters ?? 1),
-          gap: e.shock.gap ?? 0, investment: e.shock.investment ?? 0, energy: (e.shock.energy ?? 0) * lng });
+          gap: e.shock.gap ?? 0, investment: e.shock.investment ?? 0, energy: (e.shock.energy ?? 0) * lng,
+          start: this.quarter, decay: e.shock.decay });
       }
     }
     for (const d of this.deferred.filter(d => d.returnsAtQuarter === this.quarter)) {
@@ -510,7 +543,8 @@ export class BrowserGame {
     }
     if (opt.cancels) this.cancelCard(opt.cancels);
     if (opt.shock) this.shocks.push({ id: `${e.id}:${opt.id}`, until: this.quarter + (opt.shock.quarters ?? 1),
-      gap: opt.shock.gap ?? 0, investment: opt.shock.investment ?? 0, energy: opt.shock.energy ?? 0 });
+      gap: opt.shock.gap ?? 0, investment: opt.shock.investment ?? 0, energy: opt.shock.energy ?? 0,
+      start: this.quarter, decay: opt.shock.decay });
     if (opt.shockScale) for (const x of this.shocks.filter(x => x.id === e.id)) {
       x.gap *= opt.shockScale.gap ?? 1; x.investment *= opt.shockScale.gap ?? 1;
       x.energy *= opt.shockScale.energy ?? 1;
@@ -519,11 +553,15 @@ export class BrowserGame {
       // Fiscal money goes to the one-off pot; the rest (approval, opinion,
       // signals) lands as usual and its stance part is withdrawn on expiry.
       const rest: PolicyEffects = {};
+      const money: Record<string, number> = {};
       for (const [k, v] of Object.entries(res.effects)) {
-        if (k in this.temp) this.temp[k] += v as number; else (rest as any)[k] = v;
+        if (k in this.temp) money[k] = v as number; else (rest as any)[k] = v;
       }
       this.apply(rest);
-      this.expiring.push({ at: this.quarter + opt.effectsQuarters, effects: res.effects });
+      const start = this.quarter + (opt.startsInQuarters ?? 0);
+      if (start > this.quarter) this.delayedTemp.push({ at: start, effects: money });
+      else for (const [k, v] of Object.entries(money)) this.temp[k] += v;
+      this.expiring.push({ at: start + opt.effectsQuarters, effects: res.effects });
     } else this.apply(res.effects);
     this.syncStateFlags();
     this.syncCeiling();
@@ -747,7 +785,8 @@ export class BrowserGame {
     // Disasters, price spikes and tariffs arrive through events, on top of
     // whatever world was passed in.
     const live = this.shocks.filter(x => x.until > this.quarter);
-    const sum = (k: 'gap' | 'investment' | 'energy') => live.reduce((a, x) => a + x[k], 0);
+    const sum = (k: 'gap' | 'investment' | 'energy') => live.reduce((a, x) =>
+      a + x[k] * (x.decay ? Math.pow(x.decay, this.quarter - (x.start ?? this.quarter)) : 1), 0);
     const exog: Exog = { ...world,
       energyInflation: world.energyInflation + sum('energy'),
       shock: (world.shock ?? 0) + sum('gap') - FX.tourism * this.fx,
@@ -790,6 +829,10 @@ export class BrowserGame {
       }
     }
     this.expiring = this.expiring.filter(x => x.at > this.quarter);
+    // Money approved earlier that starts paying out this quarter.
+    for (const x of this.delayedTemp.filter(x => x.at <= this.quarter))
+      for (const [k, v] of Object.entries(x.effects)) this.temp[k] += v;
+    this.delayedTemp = this.delayedTemp.filter(x => x.at > this.quarter);
     // Nothing scheduled lands once the term is over: a step due after the
     // final quarter belongs to the next government, and must not set the
     // flags (a VAT rate in force, say) that the end screen reads.

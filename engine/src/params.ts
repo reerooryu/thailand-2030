@@ -50,7 +50,7 @@ export const PROVENANCE: Record<keyof Params, ParamSource> = {
   invRateReer: 'fitted',
   invRateCrowding: 'literature',
 
-  consConst: 'fitted',
+  consConst: 'estimated',
   consGap: 'fitted',
   consHhDebt: 'estimated',
   hhCreditTrend: 'fitted',
@@ -111,7 +111,7 @@ export const PROVENANCE: Record<keyof Params, ParamSource> = {
  *  The backtest fit is worse for it. That is the correct trade. */
 export const FREE: (keyof Params)[] = [
   'expReer', 'impDomestic', 'invRateReer', 'consGap',
-  'expConst', 'impConst', 'consConst',
+  'expConst', 'impConst',
 ];
 
 /** Baseline. Estimated values are locked; fitted values start at priors. */
@@ -177,7 +177,12 @@ export const BASE: Params = {
   invRateCrowding: -0.35,   // crowding-out of private investment by govt consumption
 
   // consumption
-  consConst: -2.6951,
+  // Was -2.6951, fitted by calibrate.ts against non-seasonally-adjusted
+  // quarters. That made real consumption shrink forever at a zero gap. Set in
+  // December 2026 so consumption grows about 2% y/y at the 2026 gap, as
+  // NESDC's Q2 and Q3 prints (2.1%, 2.5%) did. Consumption is a satellite: it
+  // feeds no score and no other equation.
+  consConst: 1.0,
   consGap: 0.7876,          // FITTED
   consHhDebt: -0.213,
 

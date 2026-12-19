@@ -528,3 +528,46 @@ This is an acceptable loss. The yield curve mattered mainly as an input to the S
 | 7 | **Rewritten** — 50bp of headroom, MPC vote splits, appointment mechanic sharpened |
 | 11.1 | MPC vote split added to the dashboard |
 | 14 | Yield curve omission added to the realism-compromise list |
+
+---
+
+## 15. Fit to the 2026 outturn (December 2026 recalibration)
+
+By December 2026 NESDC had published Q2 and Q3, so the model's first three quarters could be checked against what actually happened. The test replays what the government actually did: strategic reserves for Hormuz, MOU44 scrapped, the 400bn decree issued and spent on the transition, flood relief, the southern double track, the floodway, the Land Bridge postponed, and the PDP domestic mix. Then it compares the result with the data.
+
+### 15.1 What was wrong
+
+| Real government, % y/y | NESDC | Model before | Model after |
+|---|---|---|---|
+| GDP 2026Q2 | 2.4 (revised) | 3.1 | 2.3 |
+| GDP 2026Q3 | 2.9 | 3.9 | 3.0 |
+| GDP 2026Q4 | ≈1.7 (implied by NESDC's 2.5% year) | 2.9 | 2.1 |
+| GDP 2026 | 2.5 | 3.18 | 2.53 |
+| GDP 2027 | 2.1–2.5 (IMF, BOT, NESDC) | 2.58 | 2.63 |
+| Private investment share, SA, Q2 / Q3 | 18.4 / ≈18.8 | — | 18.4 / 18.9 |
+| Private consumption Q2 / Q3 | 2.1 / 2.5 | −0.5 / −1.1 | 2.1 / 1.9 |
+| Headline CPI Q2 / Q3 / Q4 | 2.7 / 2.4 / ≈3.2 | 1.9 / 3.0 / 3.6 | 2.0 / 2.9 / 3.2 |
+| Public debt end-September | 68.6 | 67.0 | 67.7 |
+
+The do-nothing term now gives 1.8% for 2026, near the BOT's 1.5% no-decree baseline. The decree adds about 0.7 points, against the BOT's estimate of 0.6.
+
+### 15.2 What changed
+
+1. **The seam in productivity.** The starting TFP level was the Solow residual of actual GDP, so it carried the 2026Q1 output gap (+1.0%). Potential jumped 1% at the first simulated quarter and the gap fell from +1.0 to −0.4 overnight. The seed now divides the residual by (1 + gap). Potential grows about 2.5% in 2026 instead of 3.5%.
+2. **The decree's second half is paid from January 2027.** The solar roofs and vehicle trade-ins open on 1 January 2027, so the `transition` money now starts two quarters after the ruling (`startsInQuarters`, a new event-option field).
+3. **The AI build-out is a scripted Q1 news event.** Servers, boards and drives drove record exports, and BOI applications for AI-supply-chain projects passed 1.2 trillion baht in nine months. The event carries a shock of +0.3 gap and +1.13 points of private investment, fading by a fifth a quarter. Most of the investment is imported machinery, which is why the gap effect is small.
+4. **Shocks can fade.** Event shocks take `decay`. Hormuz is now +11 energy and −1.0 gap, fading over eight quarters, not +10 and −0.9 held flat for four and then dropped. Inflation stayed above 3% into November 2026 (October 3.9%, November 3.1%) and then eased, which a flat four-quarter shock could not match.
+5. **Seasonal adjustment at the seam.** GDP is seeded seasonally adjusted, but the investment share and investment volumes were seeded raw. They move quarter on quarter from the last seeded quarter, and Q1 is a seasonal high, so every term started half a point of GDP too high in private investment. The seed now divides them by average quarterly factors from 2024–25 (Q1 1.060, Q2 0.929, Q3 0.954, Q4 1.057). Consumption and trade grow year on year from the same quarter, so they did not need it.
+6. **Debt uses core inflation for nominal growth.** Headline CPI includes imported fuel. An oil shock raises it without raising Thai nominal GDP, so the old formula let Hormuz shrink the debt ratio. Core inflation is the GDP-deflator proxy now. It also tracks the IMF's deflator path (1.5–1.8% a year) better than headline does.
+7. **The consumption constant.** `consConst` was −2.70, fitted against non-seasonally-adjusted quarters, so real consumption shrank forever at a zero gap. It is now 1.0 and taken out of `calibrate.ts`'s free set. Consumption is a satellite and feeds no score.
+8. **BASELINE_ALIGN 1.0182 → 1.0271.** The seam fix lowers potential by about 1%, so the alignment is refit to keep the do-nothing term 27 under the IMF's 9,399, as before. The IMF-assumption term (decree in full) now finishes 81 under, not 25: its extra debt crosses 70% by 2028 and draws a risk premium.
+
+### 15.3 What it costs and what is left
+
+- **Debt runs about 2–3 points higher across every term.** The do-nothing term reaches 70.5% by 2030 Q1, against 67.7% before. The December 2026 Medium-Term Fiscal Plan has debt peaking at 67.7% in FY2028, but it assumes consolidation (the deficit below 3% by FY2029) and nominal growth above what core inflation gives. In the game, that consolidation is the player's job.
+- **The guide lines:** main 10,053 (was 10,045); hot 10,163 (was 10,162), 327 seats, 13 achievements (was 15). The hot line now finishes at 71.0% debt, so it loses Sufficiency Economy and Horse before the Cart, which need debt inside the ceiling.
+- **2027–28 still run hot.** 2027 is 2.6% against 2.1–2.5%. 2028 is 2.9–3.3% against the IMF's 2.3%, because the model's potential growth (2.7%, the BOT's estimate) is above the IMF's medium-term 2.5%.
+- **Trade is still wrong.** Real exports +12.5% and imports +24.2% in Q2, against about +5% and +4% in the model. Both are satellites, so this is cosmetic.
+- **CPI is a quarter late.** The model has 2.0% in Q2 and 2.9% in Q3. The data had 2.7% then 2.4%.
+- **Debt is 0.9 points low at end-September.** The rest is borrowing timing: the decree's borrowing came in faster than the model spends it.
+

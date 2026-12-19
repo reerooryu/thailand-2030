@@ -392,10 +392,11 @@
       "blocking": true,
       "body": "About half of Thailand's crude and a third of its LNG transit Hormuz. Panic buying has pushed daily consumption from 67 to 84 million litres. The Federation of Thai Industries warns heavy-industry costs could rise 50%. Headline CPI, negative three months ago, is about to jump.",
       "shock": {
-        "energy": 10,
-        "gap": -0.9,
+        "energy": 11.0,
+        "gap": -1.0,
         "investment": -0.3,
-        "quarters": 4
+        "quarters": 8,
+        "decay": 0.8
       },
       "options": [
         {
@@ -453,6 +454,38 @@
           },
           "flavour": "Correct. Every headline will say you did nothing.",
           "passive": true
+        }
+      ]
+    },
+    {
+      "id": "ai_export_wave",
+      "headline": "Servers, chips and data centres: the AI build-out reaches Thailand",
+      "trigger": {
+        "type": "afterOption",
+        "card": "__start__",
+        "option": "__start__",
+        "inQuarters": 0
+      },
+      "scriptedQuarter": 0,
+      "blocking": true,
+      "body": "Exports of servers, circuit boards and hard drives are running at record highs as the global AI build-out pulls in orders, and the BOI has more than a trillion baht of data-centre, cloud and electronics applications on its books. Machinery imports are surging with it, so output gains a fraction of the headline. It is a cycle, and it will fade. The halls it leaves behind will want power.",
+      "shock": {
+        "gap": 0.3,
+        "investment": 1.13,
+        "quarters": 8,
+        "decay": 0.8
+      },
+      "options": [
+        {
+          "id": "note",
+          "label": "Keep the queue moving",
+          "body": "The BOI fast-tracks the applications already filed. Nothing new is promised.",
+          "opinion": {
+            "Others": 1,
+            "Democrat": 1
+          },
+          "effects": {},
+          "flavour": "The orders are real and so are the factories. Most of the machinery comes in by sea, and most of the power it will need has not been built."
         }
       ]
     },
@@ -881,7 +914,8 @@
           "sets": [
             "decree_transition"
           ],
-          "flavour": "Eighteen months of procurement. The buses are real; so are the tenders."
+          "flavour": "Approved now, paid from January: the trade-ins open on New Year's Day and the solar roofs follow the registrations. Eighteen months of procurement after that.",
+          "startsInQuarters": 2
         },
         {
           "id": "cash",

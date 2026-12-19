@@ -204,8 +204,8 @@ export function step(input: StepInput): State {
   const consGrowth = p.consConst + p.consGap * s.gap + p.consHhDebt * dHhDebt4;
   const consR = lag4.consR * (1 + consGrowth / 100);
 
-  // ---- debt. The binding constraint: Thailand starts at 64.7% against a 70%
-  // ceiling, and the do-nothing baseline reaches 69.5% by 2030 unaided
+  // ---- debt. The binding constraint: Thailand starts at 66.4% (March 2026)
+  // against a 70% ceiling, and the do-nothing baseline drifts towards it
   // (CALIBRATION.md §1.4). Every spending decision is drawn against ~5pp.
   // Formalisation is revenue you did not have to legislate a rate for: the
   // collection side of a tax package, and the reason a negative income tax that
@@ -213,7 +213,13 @@ export function step(input: StepInput): State {
   const revenue = policy.taxRate + p.formalisationToRevenue * (policy.formalisation ?? 0);
   const primaryBalance =
     revenue - policy.capitalSpend - policy.govConsumption - policy.transfers;
-  const nominalGrowthQ = (potentialGrowthYoy + cpiYoy) / 4;
+  // Nominal growth for the debt ratios uses core inflation as the GDP-deflator
+  // proxy. Headline CPI includes imported fuel: an oil shock raises it without
+  // raising Thai nominal GDP (the deflator barely moved in 2026 while headline
+  // jumped three points), so dividing by headline let a Hormuz-type shock
+  // shrink the debt ratio. It did the opposite: 66.4% in March, 68.6% by
+  // September.
+  const nominalGrowthQ = (potentialGrowthYoy + coreYoy) / 4;
 
   // ---- household credit, as a share of GDP.
   // Previously carried forward unchanged, which made the largest single

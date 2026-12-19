@@ -53,6 +53,10 @@ export interface EventOption {
    *  for the rest of the term; relief after a disaster is paid once. When set,
    *  the effects vector is reversed after this many quarters. */
   effectsQuarters?: number;
+  /** One-off money that is approved now but paid later: the fiscal part of
+   *  `effects` starts this many quarters after the decision, then runs for
+   *  `effectsQuarters`. Approval and opinion still move at once. */
+  startsInQuarters?: number;
   /** Cancels a card already played: its fiscal stance comes back out and
    *  anything it still had scheduled is dropped. */
   cancels?: string;
@@ -64,7 +68,7 @@ export interface EventOption {
   shockScale?: { gap?: number; energy?: number };
   /** A shock this answer brings on its own, in the event's units: capturing
    *  or losing a wave of private investment, a construction boom. */
-  shock?: { gap?: number; investment?: number; energy?: number; quarters?: number };
+  shock?: { gap?: number; investment?: number; energy?: number; quarters?: number; decay?: number };
 }
 export interface GameEvent {
   id: string; headline: string; body: string;
@@ -80,7 +84,7 @@ export interface GameEvent {
    *  Phillips curves read). A shock lasts one quarter unless `quarters` says
    *  otherwise; each quarter it is added again, so a lasting gap shock settles
    *  at about twice its size. */
-  shock?: { gap?: number; investment?: number; energy?: number; quarters?: number };
+  shock?: { gap?: number; investment?: number; energy?: number; quarters?: number; decay?: number };
   options: EventOption[];
 }
 
