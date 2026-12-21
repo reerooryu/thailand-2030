@@ -30,6 +30,7 @@ python3 scripts/bundle_ui.py                         # -> ui/thailand-2030.html
 | `dashboard.js` | `render()`: the top tiles, ratings, alignment, demography; calls every panel below |
 | `parliament.js` | The 500-seat hemicycle and whip |
 | `map.js` | The province map (also drawn on the end screen, with the flag overlay) |
+| `transit.js` | Bangkok rail: the BTS, MRT, Airport Rail Link and Red Lines, opened from the small button on the Provinces panel. It grows as lines open and changes nothing in the game |
 | `news.js` | News events and their options |
 | `deck.js` | The policy cards, grouped by ministry |
 | `constitution.js` | The constitution panel and its final summary |
@@ -39,6 +40,15 @@ python3 scripts/bundle_ui.py                         # -> ui/thailand-2030.html
 | `music.js` | The campaign song and the ending themes |
 
 `g` is a live binding exported from `core.js` and replaced only through `setGame()`. The modules import one another freely. The cycles are safe because at import time the modules only define functions and constants. Only `music.js` and `main.js` do work when they load.
+
+## Bangkok rail
+
+The rail map reads `config/transit.json`, which esbuild bundles straight into `app.js`. It is not engine data, so it does not change the build stamp that saves check.
+
+- **What opens when.** Segments and stations carry `open` (a game quarter, 0 = 2026 Q2), or a `flag` plus the headline of the news event that sets it. The map opens those in the quarter the news was answered, from the game log. `from_q` is when building starts, drawn dashed.
+- **The data.** `scripts/build_transit.py` builds the file from Thai Open Transit (open lines, with OpenStreetMap track), its Protomaps extract of OpenStreetMap (the basemap, and the State Railway track the Red Line extensions follow), and the BMA GIS rail layer (the Orange Line east, still being built). The script's header has the sources and the steps. Re-run it only to refresh the map.
+- **Licence.** `config/transit.json` is derived from OpenStreetMap and Thai Open Transit, so it is under the Open Database License (ODbL 1.0). The map's credit line is the attribution and has to stay.
+- **Not drawn.** The Orange Line west and the Purple Line south have no mapped stations in these sources yet. The map lists them by name.
 
 ## Optional media
 

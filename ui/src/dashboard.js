@@ -2,6 +2,7 @@ import { renderConstitution } from './constitution.js';
 import { $, fmt, g, IMF_BASELINE_2030, meter, stackBars, tile, yoyGrowth, yoySeries } from './core.js';
 import { renderDeck } from './deck.js';
 import { renderMap } from './map.js';
+import { renderRailButton } from './transit.js';
 import { renderNews } from './news.js';
 import { renderParliament } from './parliament.js';
 import { renderWar } from './war.js';
@@ -154,6 +155,7 @@ export function render() {
   renderWar();
   renderParliament();
   renderMap();
+  renderRailButton();
   $('#end-turn').disabled = g.pending.length > 0 || g.quarter >= 16;
   $('#end-turn').textContent = g.quarter >= 16 ? 'Term complete' :
     g.pending.length ? `Resolve ${g.pending.length} item${g.pending.length > 1 ? 's' : ''} first` : 'End quarter →';
