@@ -18,6 +18,8 @@ export interface AchievementContext {
   potentialGrowth: number;
   realGrowth: number;          // annualised over the term, %
   invRate: number;
+  /** Public investment, % of GDP (the capital budget). */
+  pubInvRate?: number;
   debtGdp: number;
   ceiling: number;
   approval: number;
@@ -41,6 +43,8 @@ export interface AchievementContext {
   proposalsFull: number;     // partner bills enacted at full scope
   /** Agencies at BBB- (the last investment grade). */
   ratingsAtFloor?: number;
+  /** Agencies above the starting BBB+ / Baa1. */
+  ratingsUpgraded?: number;
   /** News events that offered a do-nothing option, and how many times it was taken. */
   passiveSeen?: number;
   passiveTaken?: number;
@@ -71,13 +75,29 @@ export const ACHIEVEMENTS: Achievement[] = [
   {
     id: 'thailand_number_one',
     name: 'Thailand Number One!',
-    requirement: 'Real growth above 3.5%, potential growth above 3.5%, private investment above 20% and the SET above 2,250.',
-    flavour: 'Every dial pointing up at once, for the first time since the nineties. Thai policy has chased this for a quarter of a century.',
+    requirement: 'Real and potential growth both above 3.75%, private investment above 22%, the SET above 2,500, household debt below 80% of GDP, and an upgrade from at least two of the three rating agencies.',
+    flavour: 'Every dial pointing up at once, for the first time since the nineties, and the households and the agencies feel it too. Thai policy has chased this for a quarter of a century.',
     rarity: 'legendary',
-    // 3.5%, not 3%: with potential growth starting at the BOT's 2.7%, the
-    // thresholds sit about a point above a term that does nothing.
-    test: c => atLeast(c.realGrowth, 3.5) && atLeast(c.potentialGrowth, 3.5) &&
-               atLeast(c.invRate, 20, 1) && atLeast(c.set, 2250, 0),
+    // December 2026: raised from 3.5% / 20% / 2,250, with household debt and
+    // the ratings added, so it stays the boom-on-every-front prize and does not
+    // collapse into Reinvent Thailand's narrower 3% / 30% targets. The best
+    // lines finish at about 3.9% real and potential growth, 23% private
+    // investment and 2,780 on the SET, with all three agencies upgraded.
+    test: c => atLeast(c.realGrowth, 3.75) && atLeast(c.potentialGrowth, 3.75) &&
+               atLeast(c.invRate, 22, 1) && atLeast(c.set, 2500, 0) &&
+               atMost(c.hhDebt, 79.9, 1) && (c.ratingsUpgraded ?? 0) >= 2,
+  },
+  {
+    id: 'reinvent_thailand',
+    name: 'Reinvent Thailand',
+    requirement: 'Play the Reinvent Thailand programme, at least its economy pillar, and meet its 2030 targets: potential growth above 3% and total investment, private and public, of at least 30% of GDP.',
+    flavour: 'The government set itself two numbers in December 2026 and hit both. The third, the IMD top 20, is up to the people in Lausanne.',
+    rarity: 'rare',
+    // The government's own targets (joint public-private committee, 14 Dec
+    // 2026). Doing nothing ends near 2.7% and 24%; the best lines reach about
+    // 3.9% and 32%.
+    test: c => has(c, 'reinvent_thailand') && Number(c.potentialGrowth.toFixed(2)) > 3 &&
+               atLeast(c.invRate + (c.pubInvRate ?? 0), 30, 1),
   },
   {
     id: 'five_figures',

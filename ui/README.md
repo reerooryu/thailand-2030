@@ -47,7 +47,7 @@ The rail map reads `config/transit.json`, which esbuild bundles straight into `a
 
 - **What opens when.** Segments and stations carry `open` (a game quarter, 0 = 2026 Q2), or a `flag` plus the headline of the news event that sets it. The map opens those in the quarter the news was answered, from the game log. `from_q` is when building starts, drawn dashed.
 - **The data.** `scripts/build_transit.py` builds the file from Thai Open Transit (open lines, with OpenStreetMap track), its Protomaps extract of OpenStreetMap (the basemap, and the State Railway track the Red Line extensions follow), and the BMA GIS rail layer (the Orange Line east, still being built). The script's header has the sources and the steps. Re-run it only to refresh the map.
-- **Licence.** `config/transit.json` is derived from OpenStreetMap and Thai Open Transit, so it is under the Open Database License (ODbL 1.0). The map's credit line is the attribution and has to stay.
+- **License.** `config/transit.json` is derived from OpenStreetMap and Thai Open Transit, so it is under the Open Database License (ODbL 1.0). The map's credit line is the attribution and has to stay.
 - **Not drawn.** The Orange Line west and the Purple Line south have no mapped stations in these sources yet. The map lists them by name.
 
 ## Optional media

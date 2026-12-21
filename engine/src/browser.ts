@@ -16,7 +16,7 @@ import { closedChapters, CAPACITY_PER_CHAPTER, FDI_PER_CHAPTER } from './oecd.js
 import { initialFta, stepFta, tradeAccess, type FtaState } from './eufta.js';
 import { initialAlign, addAlign, alignLabel, type AlignState } from './alignment.js';
 import { initialWar, startWar, stepWar, warLevels, warApproval, chinaArming, avgDissent, applyOrders, stanceOrders, warDecision, mobilisationDrag, brigadePool, brigadesUsed, PROVINCES as WAR_PROVINCES, type WarState, type WarStance, type ReconStance, type Orders } from './war.js';
-import { initialAgencies, targetNotch, review, ratingPremium, type Agency } from './ratings.js';
+import { initialAgencies, targetNotch, review, ratingPremium, START_NOTCH, type Agency } from './ratings.js';
 import { BASE } from './params.js';
 import { IMF_PATH, IMF_2025, IMF_BASELINE_2030, PRICE_ALIGN } from './weo.js';
 import { formCoalition, band, type CoalitionCfg, type PoliticalState } from './politics.js';
@@ -1113,7 +1113,7 @@ export class BrowserGame {
       headline: this.headline(),
       potentialGrowth: s.potentialGrowthYoy,
       realGrowth: (Math.pow(s.rgdp / start.rgdp, 1 / yrs) - 1) * 100,
-      invRate: s.invRate, debtGdp: s.debtGdp, ceiling: this.debtCeiling,
+      invRate: s.invRate, pubInvRate: s.capitalSpend, debtGdp: s.debtGdp, ceiling: this.debtCeiling,
       approval: this.approval, set: this.set, setChange: (this.set / SET_START - 1) * 100,
       reformStock: s.reformStock, riskPremium: s.riskPremium, gap: s.gap,
       primaryBalance: s.primaryBalance, hhDebt: s.hhDebt,
@@ -1125,6 +1125,7 @@ export class BrowserGame {
       maximalPlays: this.maximalPlays.size, hedgedPlays: this.hedgedPlays.size,
       proposalsFull: this.proposalsFull.size, proposalsSeen: this.proposalsSeen.size,
       ratingsAtFloor: this.agencies.filter(a => a.notch === 0).length,
+      ratingsUpgraded: this.agencies.filter(a => a.notch > START_NOTCH).length,
       passiveSeen: this.passiveSeen, passiveTaken: this.passiveTaken,
       baseline: this.baseline(),
     });

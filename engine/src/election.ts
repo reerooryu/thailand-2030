@@ -167,6 +167,8 @@ const REGIONAL: { flags: string[]; any?: boolean; regions?: string[]; provinces?
   { flags: ['hsr_ne_phase2_committed'], regions: ['northeast'], d: 0.06 },
   { flags: ['korat_expo_open'], provinces: ['nma'], d: 0.08 },
   { flags: ['village_nurse'], regions: ['northeast', 'north'], d: 0.03 },
+  // E20 and B20 as the standard fuels: cane and cassava country.
+  { flags: ['reinvent_thailand_full'], regions: ['northeast', 'north'], d: 0.02 },
   // New lines for Bangkok: worth something, in a city that votes on other things.
   // Purple south and Orange west open after the count (2030), so it is the
   // approvals and the building work that the 2030 voters see.

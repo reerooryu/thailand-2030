@@ -490,6 +490,50 @@
       ]
     },
     {
+      "id": "reinvent_thailand",
+      "headline": "Reinvent Thailand: the joint committee backs the plan",
+      "trigger": {
+        "type": "afterOption",
+        "card": "__start__",
+        "option": "__start__",
+        "inQuarters": 1
+      },
+      "scriptedQuarter": 2,
+      "blocking": true,
+      "body": "Your own programme, in four pillars: Reinvent Energy, Economy, People and Politics. Business and government sat down together on 14 December and signed up to three targets for 2030: potential growth above 3%, from 2.7% now; investment at 30% of GDP; and a place in the IMD's top 20 for competitiveness, from 26th. They brought 44 rule changes to clear business approvals, quick-win projects in seven industries, and E20 and B20 as the standard fuels. It needs a minister and a budget line, or it stays a slogan.",
+      "options": [
+        {
+          "id": "adopt",
+          "label": "Make it the government's economic programme",
+          "body": "The plan gets a cabinet committee, a minister and a line in the budget. The full programme comes to your desk.",
+          "opinion": {
+            "Democrat": 1,
+            "Others": 1,
+            "Pheu Thai": 1
+          },
+          "effects": {
+            "fdiSignal": 0.05,
+            "approvalBoost": 1
+          },
+          "sets": [
+            "reinvent_thailand_adopted"
+          ],
+          "flavour": "A logo, a website, and for once a list of things to do by a date."
+        },
+        {
+          "id": "slogan",
+          "label": "Keep the name, leave the plan with the committee",
+          "body": "The slogan goes on every podium. The 44 proposals go back to the ministries that wrote the rules.",
+          "opinion": {
+            "Kla Tham": 1
+          },
+          "effects": {},
+          "passive": true,
+          "flavour": "Reinvent Thailand joins Thailand 4.0 and Thailand Number One on the shelf of good names."
+        }
+      ]
+    },
+    {
       "id": "constitutional_court_petition",
       "headline": "Constitutional Court accepts petition against the February election",
       "trigger": {

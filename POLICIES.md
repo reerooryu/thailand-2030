@@ -18,6 +18,7 @@
 | **TISA** | Equity savings accounts, 800k฿ deduction, 11.4m earners | −0.15% revenue | 6 | 8q |
 | **OECD Accession** | Initial Memorandum filed Dec 2025, technical review | ~0 | **55** | 8q investment, 20q TFP |
 | **TH-AI Passport** | 1.6bn฿, 5m citizens, 12 AI models | +0.008% GDP | 6 | 24q |
+| **Reinvent Thailand** | The government's economic programme (December 2026): 44 rule changes, quick wins in seven industries, E20/B20, skills. *Unlocks only if the news event adopts it.* Targets potential growth above 3% and investment at 30% of GDP by 2030 | +0.05% capital, ramped over 4q | **24** | 4q investment, 12q TFP |
 
 Two things stand out immediately from that table, and both are the game working:
 
@@ -104,7 +105,7 @@ The hard chain is three links:
 | **OECD Accession** (accelerate) | Super Licence | Investment-openness chapters cannot be answered while approvals still run ministry by ministry. |
 | **Civil Service Reform** (full) | Digital Government | The state cannot shed a third of its staff until something automates what they did. |
 
-Soft discounts remain on Super Licence (×0.55 without digital government), civil service attrition (×0.65), and both megaprojects (×0.8 without a revenue measure — otherwise it is pure borrowing against a ceiling already within five points).
+Soft discounts remain on Super Licence (×0.55 without digital government), civil service attrition (×0.65), both megaprojects (×0.8 without a revenue measure — otherwise it is pure borrowing against a ceiling already within five points), and Reinvent Thailand (×0.7 without the Super Licence: its 44 rule changes clear approvals one ministry at a time without a single licence to clear them against).
 
 The effect is a small tech tree. **VAT is the root of the fiscal branch and Digital Government the root of the administrative one**, and a player who ignores both finds the second half of the deck greyed out. Since VAT fails in every coalition tested, the fiscal branch is frequently unreachable — which is the intended bind rather than a bug.
 

@@ -166,6 +166,124 @@
       ]
     },
     {
+      "id": "reinvent_thailand",
+      "name": "Reinvent Thailand",
+      "ministry": "pm office",
+      "type": "structural_reform",
+      "requires": [
+        "reinvent_thailand_adopted"
+      ],
+      "briefing": "The government's economic programme, endorsed by the joint public-private committee in December 2026. Targets for 2030: potential growth above 3%, investment at 30% of GDP, and the IMD's top 20. Reinvent Economy is 44 rule changes to clear business approvals and quick-win projects in seven industries, from food and cars to smart electronics and data centers. Reinvent Energy makes E20 and B20 the standard fuels, worth up to 23 billion baht a year to cane and cassava growers. Reinvent People is skills for the jobs that come with the investment. The rule changes overlap with the Super Licence and do most good on top of it.",
+      "options": [
+        {
+          "id": "full",
+          "label": "All four pillars: the rule changes, the quick wins, E20 and B20, and a skills fund",
+          "requiresLegislation": true,
+          "effects": {
+            "reformIndex": 24,
+            "fdiSignal": 0.35,
+            "executionBonus": 0.03,
+            "capitalSpend": 0.05,
+            "humanCapital": 0.2,
+            "approvalBoost": 3,
+            "institutionalSupport": -5
+          },
+          "lag": {
+            "investmentQuarters": 4,
+            "tfpQuarters": 12
+          },
+          "rampQuarters": 4,
+          "dependsOn": {
+            "flag": "super_licence_done",
+            "withoutFactor": 0.7,
+            "note": "The 44 rule changes clear approvals one ministry at a time. With the Super Licence there is one licence to clear them against."
+          },
+          "fit": {
+            "Democrat": 0.5,
+            "Pheu Thai": 0.4,
+            "People's": 0.3,
+            "Kla Tham": -0.1,
+            "Others": -0.3
+          },
+          "sets": [
+            "reinvent_thailand",
+            "reinvent_thailand_full"
+          ],
+          "maximal": true,
+          "flavour": "The whole programme, with a date on every item. Six ministries lose a veto each, and they know which one."
+        },
+        {
+          "id": "economy",
+          "label": "Reinvent Economy only: the rule changes and the quick wins",
+          "requiresLegislation": true,
+          "effects": {
+            "reformIndex": 15,
+            "fdiSignal": 0.25,
+            "executionBonus": 0.02,
+            "capitalSpend": 0.03,
+            "approvalBoost": 2,
+            "institutionalSupport": -3
+          },
+          "lag": {
+            "investmentQuarters": 4,
+            "tfpQuarters": 12
+          },
+          "rampQuarters": 4,
+          "dependsOn": {
+            "flag": "super_licence_done",
+            "withoutFactor": 0.7,
+            "note": "Same dependency."
+          },
+          "fit": {
+            "Democrat": 0.5,
+            "People's": 0.3,
+            "Pheu Thai": 0.2,
+            "Others": -0.2
+          },
+          "sets": [
+            "reinvent_thailand"
+          ],
+          "flavour": "The part the business lobby wrote. Faster approvals, a few showcase plants, nothing for the farms."
+        },
+        {
+          "id": "rules",
+          "label": "The 44 rule changes, and nothing to spend",
+          "requiresLegislation": true,
+          "effects": {
+            "reformIndex": 10,
+            "fdiSignal": 0.15,
+            "approvalBoost": 1,
+            "institutionalSupport": -2
+          },
+          "lag": {
+            "investmentQuarters": 4
+          },
+          "dependsOn": {
+            "flag": "super_licence_done",
+            "withoutFactor": 0.7,
+            "note": "Same dependency."
+          },
+          "fit": {
+            "Democrat": 0.4,
+            "People's": 0.3,
+            "Others": -0.1
+          },
+          "flavour": "Cheap, useful and invisible. Nobody campaigns on a shorter form."
+        },
+        {
+          "id": "none",
+          "label": "Leave it with the committee",
+          "effects": {},
+          "fit": {
+            "Others": 0.2,
+            "Kla Tham": 0.2,
+            "Democrat": -0.3
+          },
+          "flavour": "The committee meets every quarter and reports progress. Progress is reported."
+        }
+      ]
+    },
+    {
       "id": "civil_service_reform",
       "name": "Civil Service Reform",
       "ministry": "pm office",

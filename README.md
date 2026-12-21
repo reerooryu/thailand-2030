@@ -24,7 +24,7 @@ Four scores, all in tension:
 - **Investment**
 - **Debt ratio**: measured against a ceiling you can raise by law and then have to live with
 
-Then the count, run seat by seat on the real 2026 result and mapped constituency by constituency, coalition talks, an analyst's verdict, your revealed ideology and 33 achievements.
+Then the count, run seat by seat on the real 2026 result and mapped constituency by constituency, coalition talks, an analyst's verdict, your revealed ideology and 34 achievements.
 
 ### Before your first term
 
@@ -52,7 +52,7 @@ Then the count, run seat by seat on the real 2026 result and mapped constituency
 | `engine/src/browser.ts` | Game host: turns, cards, votes, flags, scoring. |
 | `engine/src/politics.ts` | Coalition formation, whip counts, crossbench defection. |
 | `engine/src/election.ts` | The March 2030 count: a swing on all 400 constituencies of 2026, the list, redistricting under a new constitution, coalition talks. |
-| `engine/src/achievements.ts` | 33 end-of-term achievements. None feed back. |
+| `engine/src/achievements.ts` | 34 end-of-term achievements. None feed back. |
 | `engine/src/eufta.ts` | The EU–Thailand FTA: progress, ratification, entry into force. |
 | `engine/src/war.ts` | The Cambodian war and occupation: fronts, casualties, dissent, reconstruction. |
 | `engine/src/alignment.ts` | US and China alignment tallies, fed by the `align` field on card and news options. |
