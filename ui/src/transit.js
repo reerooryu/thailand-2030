@@ -9,25 +9,35 @@ import TRANSIT from '../../config/transit.json';
 const T = TRANSIT;
 const [, , VW, VH] = T.viewBox.split(' ').map(Number);
 const LINE_ORDER = ['BTS_SUKHUMVIT', 'BTS_SILOM', 'BTS_GOLD', 'MRT_BLUE', 'MRT_PURPLE', 'MRT_PINK', 'MRT_YELLOW',
-  'MRT_ORANGE', 'ARL_AIRPORT', 'SRT_DARKRED', 'SRT_LIGHTRED'];
+  'MRT_ORANGE', 'MRT_BROWN', 'ARL_AIRPORT', 'SRT_DARKRED', 'SRT_LIGHTRED'];
 
 const nowQ = () => Math.max(0, Math.min(15, g.quarter));
 const qLabel = q => (q < 0 ? 'before 2026' : g.labelAt(q));
 
+/* When a piece of news was answered, from the game log (Infinity if not yet). */
+function answered(news) {
+  const hit = news && g.log.find(l => l.kind === 'event' && l.text.startsWith(news + ' →'));
+  return hit ? hit.quarter : Infinity;
+}
 /* When an item opens, as a game quarter. Items tied to a news event open in the
-   quarter that news was answered (from the game log), and not before. */
+   quarter that news was answered, and only if it set their flag. */
 function openAt(it) {
   if (it.flag) {
     if (!g.flags.has(it.flag)) return Infinity;
-    const hit = it.news && g.log.find(l => l.kind === 'event' && l.text.startsWith(it.news + ' →'));
-    return hit ? hit.quarter : it.q;
+    const at = answered(it.news);
+    return at !== Infinity ? at : it.q ?? Infinity;
   }
-  return it.open ?? it.q;
+  return it.open ?? it.q ?? Infinity;
+}
+/* When building starts: a fixed quarter, or the news that broke ground. */
+function buildAt(it) {
+  if (it.buildFlag) return g.flags.has(it.buildFlag) ? answered(it.buildNews) : Infinity;
+  return it.from_q ?? Infinity;
 }
 /* 'open', 'building' or null (not yet started, or not part of this game). */
 function stateAt(it, q) {
   if (openAt(it) <= q) return 'open';
-  if (it.from_q != null && it.from_q <= q) return 'building';
+  if (buildAt(it) <= q) return 'building';
   return null;
 }
 
@@ -190,16 +200,23 @@ function draw() {
     b.onclick = () => { focusLine = focusLine === b.dataset.line ? null : b.dataset.line; draw(); };
   });
 
-  // notes: what opened this quarter, the handover, what comes after the count
+  // notes: what opened this quarter, the handover, the lines in the pipeline,
+  // and what opens after the count
   const opened = LINE_ORDER.filter(id => T.segments.some(s => s.line === id && openAt(s) === q && q > 0)).map(id => T.lines[id].name);
-  const after = T.later.filter(l => openAt(l) > q);
-  const early = T.later.filter(l => openAt(l) <= q);
+  const pipe = T.pipeline.map(p => {
+    const at = answered(p.news);
+    if (at > q) return `<b>${p.name}</b>: ${p.decide}.`;
+    if (!g.flags.has(p.flag)) return `<b>${p.name}</b>: sent back in ${qLabel(at)}.`;
+    const b = p.build && g.flags.has(p.build) ? T.segments.find(s => s.buildFlag === p.build) : null;
+    const works = b && buildAt(b) <= q ? `, being built since ${qLabel(buildAt(b))}` : '';
+    return `<b>${p.name}</b>: approved in ${qLabel(at)}${works}. ${p.due}`;
+  });
   box.querySelector('.rail-notes').innerHTML = [
     opened.length ? `<div class="rail-new"><b>Opened in ${qLabel(q)}:</b> ${opened.join(', ')}.</div>` : '',
     q >= T.handover.q ? `<div><b>Green and Gold lines</b> now belong to the MRTA, handed over by the BMA in December 2026. BTSC still runs the trains.</div>`
       : `<div><b>Green and Gold lines</b> belong to the BMA. The handover to the MRTA goes to the cabinet on 22 December 2026.</div>`,
-    early.length ? `<div>${early.map(l => `<b>${l.text}</b> opened in ${qLabel(openAt(l))}, in this game (not drawn: its stations are not mapped yet)`).join('. ')}.</div>` : '',
-    after.length ? `<div class="muted">After the count: ${after.map(l => `${l.text} (${l.due})`).join(' · ')}.</div>` : '',
+    ...pipe.map(t => `<div>${t}</div>`),
+    `<div class="muted">After the count: ${T.later.map(l => `${l.text} (${l.due})`).join(' · ')}.</div>`,
   ].join('');
   hookTips();
 }
@@ -225,7 +242,7 @@ function hookTips() {
     const km = T.segments.filter(s => s.line === id && stateAt(s, q) === 'open').reduce((a, s) => a + s.km, 0);
     const html = `<b>${L.system} ${L.name}</b>
       <span>Owner ${owner(id, q)} · operator ${L.operator}</span>
-      <span class="map-st">${km ? `${Math.round(km)} km open` : 'Being built'}</span>`;
+      <span class="map-st">${km ? `${Math.round(km)} km open` : `Being built${T.segments.some(s => s.line === id && s.approx) ? ' · route approximate, no stations mapped yet' : ''}`}</span>`;
     p.onmouseenter = () => show(html); p.onclick = () => show(html); p.onmouseleave = hide;
   });
 }

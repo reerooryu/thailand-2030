@@ -120,17 +120,21 @@ LINES = {
     'MRT_PINK':      dict(name='Pink Line', short='Pink', system='MRT', owner='MRTA', operator='Northern Bangkok Monorail'),
     'MRT_YELLOW':    dict(name='Yellow Line', short='Yellow', system='MRT', owner='MRTA', operator='Eastern Bangkok Monorail'),
     'MRT_ORANGE':    dict(name='Orange Line', short='Orange', system='MRT', owner='MRTA', operator='BEM'),
+    'MRT_BROWN':     dict(name='Brown Line', short='Brown', system='MRT', owner='MRTA', operator='to be tendered'),
+    'MRT_SILVER':    dict(name='Silver Line', short='Silver', system='MRT', owner='MRTA', operator='to be tendered'),
+    'MRT_GREY':      dict(name='Grey Line', short='Grey', system='MRT', owner='MRTA', operator='to be tendered'),
     'ARL_AIRPORT':   dict(name='Airport Rail Link', short='Airport', system='ARL', owner='SRT', operator='Asia Era One'),
     'SRT_DARKRED':   dict(name='Dark Red Line', short='Dark Red', system='SRT', owner='SRT', operator='SRT Electrified Train'),
     'SRT_LIGHTRED':  dict(name='Light Red Line', short='Light Red', system='SRT', owner='SRT', operator='SRT Electrified Train'),
 }
-COLOURS = {k: L[k]['color_hex'] for k in L}
-COLOURS['MRT_ORANGE'] = '#F2711C'
+COLORS = {k: L[k]['color_hex'] for k in L}
+COLORS['MRT_ORANGE'] = '#F2711C'
 # Thai Open Transit's Blue is a navy that disappears on a dark map; the MRTA's
-# own Blue Line colour reads on it.
-COLOURS['MRT_BLUE'] = '#2E6BE6'
-COLOURS['MRT_PURPLE'] = '#9B6BF2'
-COLOURS['ARL_AIRPORT'] = '#B23A48'
+# own Blue Line color reads on it.
+COLORS['MRT_BLUE'] = '#2E6BE6'
+COLORS['MRT_PURPLE'] = '#9B6BF2'
+COLORS['ARL_AIRPORT'] = '#B23A48'
+COLORS.update(MRT_BROWN='#A0703C', MRT_SILVER='#B8C0C8', MRT_GREY='#8A8F96')
 
 stations, segments = {}, []
 for s in S.values():
@@ -236,6 +240,36 @@ for line, a, b, sts in EXT:
         x, y = node_xy(halt)
         stations[code] = dict(id=code, en=en, th=th, x=x, y=y, lines=[line], approx=True, **RED_OPEN)
 
+# ---- Brown Line: building only if the player approves it -------------------
+# No stations are mapped yet. The route follows the roads it is planned on
+# (Ngamwongwan, Prasert-Manukit (Kaset-Nawamin), Nawamin) from Khae Rai to
+# Lam Sali, drawn dashed while it is built and marked approximate.
+BROWN_ROADS = ('ถนนงามวงศ์วาน', 'ถนนประเสริฐมนูกิจ', 'ถนนนวมินทร์')
+from shapely.ops import nearest_points
+named = {n: [g for p, g in layer('roads', 14, bbox=(100.47, 13.74, 100.70, 13.89), pred=lambda p, n=n: p.get('name') == n)] for n in BROWN_ROADS}
+def road_graph(geoms):
+    G = nx.Graph()
+    for g in geoms:
+        for ln in ([g] if g.geom_type == 'LineString' else list(g.geoms)):
+            c = [(round(x, 5), round(y, 5)) for x, y in ln.coords]
+            for u, v in zip(c, c[1:]): G.add_edge(u, v, w=math.dist(u, v))
+    ns = list(G.nodes)   # join carriageways and the pieces cut at tile edges
+    for i, n in enumerate(ns):
+        for m in ns[i + 1:]:
+            if not G.has_edge(n, m) and math.dist(n, m) < 0.0008: G.add_edge(n, m, w=2 * math.dist(n, m))
+    return G
+def leg(name, a, b):
+    G = road_graph(named[name]); ns = list(G.nodes)
+    na = min(ns, key=lambda n: math.dist(n, a)); nb = min(ns, key=lambda n: math.dist(n, b))
+    return nx.shortest_path(G, na, nb, weight='w')
+U = {n: unary_union(named[n]) for n in BROWN_ROADS}
+kaset = nearest_points(U[BROWN_ROADS[0]], U[BROWN_ROADS[1]])[0].coords[0]      # Kaset junction
+nawamin = nearest_points(U[BROWN_ROADS[1]], U[BROWN_ROADS[2]])[1].coords[0]    # Kaset-Nawamin junction
+kr = S['PK02']['coords']['geo']; ls = tuple(orange['ลำสาลี'])
+br = [(kr['lon'], kr['lat'])] + leg(BROWN_ROADS[0], (kr['lon'], kr['lat']), kaset) + leg(BROWN_ROADS[1], kaset, nawamin) + leg(BROWN_ROADS[2], nawamin, ls) + [ls]
+segments.append(dict(line='MRT_BROWN', d=path(br), km=round(km(br), 2), buildFlag='brown_line_building',
+                     buildNews=EVENTS['brown_line_works']['headline'], approx=True))
+
 # ---- interchanges: stations of different lines within 300 m ----------------
 m300 = 0.3 / 111.32 * K
 for s in stations.values():
@@ -252,13 +286,21 @@ out = dict(
     ),
     viewBox=f'0 0 1000 {H}',
     basemap=basemap,
-    lines={k: dict(**v, color=COLOURS[k]) for k, v in LINES.items()},
+    lines={k: dict(**v, color=COLORS[k]) for k, v in LINES.items()},
     segments=segments,
     stations=sorted(stations.values(), key=lambda s: s['id']),
     handover=dict(q=2, lines=['BTS_SUKHUMVIT', 'BTS_SILOM', 'BTS_GOLD'],
                   text='The cabinet takes up the handover of the Green and Gold lines from the BMA to the MRTA on 22 December 2026. BTSC keeps running the trains.'),
-    later=[dict(line='MRT_ORANGE', text='Orange Line west, Bang Khun Non to Thailand Cultural Centre', flag='orange_line_west_open', news=EVENTS['orange_line_west']['headline'], due='July 2030'),
-           dict(line='MRT_PURPLE', text='Purple Line south, Tao Poon to Rat Burana', flag='purple_line_south_open', news=EVENTS['purple_line_south']['headline'], due='November 2030')],
+    # Opening after the count, in the MRTA's own dates.
+    later=[dict(line='MRT_ORANGE', text='Orange Line west, Bang Khun Non to Thailand Cultural Centre', due='July 2030'),
+           dict(line='MRT_PURPLE', text='Purple Line south, Tao Poon to Rat Burana', due='November 2030')],
+    # Lines the cabinet decides on during the term (news events in events.json).
+    pipeline=[dict(line='MRT_BROWN', name='Brown Line, Khae Rai to Lam Sali', flag='brown_line_approved', news=EVENTS['brown_line_cabinet']['headline'],
+                   build='brown_line_building', due='Opens in 2032.', decide='goes to the cabinet in 2028'),
+              dict(line='MRT_SILVER', name='Silver Line, Bang Na to Suvarnabhumi', flag='silver_line_approved', news=EVENTS['silver_grey_cabinet']['headline'],
+                   due='Works start in 2030, and it opens in 2033.', decide='goes to the cabinet in 2028'),
+              dict(line='MRT_GREY', name='Grey Line, Watcharaphon to Thong Lo', flag='grey_line_approved', news=EVENTS['silver_grey_cabinet']['headline'],
+                   due='Works start in 2030.', decide='goes to the cabinet in 2028')],
     unitsPerKm=round(K / 111.32, 4),
 )
 json.dump(out, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))

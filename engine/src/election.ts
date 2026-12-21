@@ -167,8 +167,10 @@ const REGIONAL: { flags: string[]; any?: boolean; regions?: string[]; provinces?
   { flags: ['hsr_ne_phase2_committed'], regions: ['northeast'], d: 0.06 },
   { flags: ['korat_expo_open'], provinces: ['nma'], d: 0.08 },
   { flags: ['village_nurse'], regions: ['northeast', 'north'], d: 0.03 },
-  // Ribbons in Bangkok: worth something, in a city that votes on other things.
-  { flags: ['orange_line_west_open', 'purple_line_south_open'], any: true, regions: ['bangkok', 'vicinity'], d: 0.04 },
+  // New lines for Bangkok: worth something, in a city that votes on other things.
+  // Purple south and Orange west open after the count (2030), so it is the
+  // approvals and the building work that the 2030 voters see.
+  { flags: ['brown_line_approved', 'silver_line_approved', 'grey_line_approved'], any: true, regions: ['bangkok', 'vicinity'], d: 0.03 },
   // The border provinces: a war won, or a counterattack that reached them.
   { flags: ['war_won'], provinces: ['skw', 'brm', 'srn', 'ssk', 'ubn', 'cti', 'trt'], d: 0.10 },
   { flags: ['war_counterattack'], provinces: ['skw', 'brm', 'srn', 'ssk', 'ubn', 'cti', 'trt'], d: -0.08 },

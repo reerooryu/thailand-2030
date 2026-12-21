@@ -1081,70 +1081,136 @@
       ]
     },
     {
-      "id": "purple_line_south",
-      "headline": "MRT Purple Line southern extension opens",
+      "id": "brown_line_cabinet",
+      "headline": "The MRTA brings the Brown Line to cabinet",
       "trigger": {
         "type": "afterOption",
         "card": "__start__",
         "option": "__start__",
         "inQuarters": 1
       },
-      "scriptedQuarter": 12,
+      "scriptedQuarter": 8,
       "blocking": true,
-      "body": "Tao Poon to Rat Burana enters service, taking the Purple Line through the old city and across the river. It closes a gap that has forced a bus transfer for years.",
+      "body": "A 22-kilometer monorail from Khae Rai to Lam Sali: 20 stations, 41.7 billion baht, and a link to six lines it crosses. It lost a year sharing its land with an expressway along Kaset–Nawamin. The MRTA proposes a gross-cost PPP: the state builds the viaduct and keeps the fare risk, and a concessionaire supplies and runs the trains. The first passengers would ride in 2032.",
       "options": [
         {
-          "id": "note",
-          "label": "Open the extension",
-          "body": "Through service from Khlong Bang Phai to Rat Burana begins.",
+          "id": "approve",
+          "label": "Approve it: a state-built viaduct, private trains",
+          "body": "Cabinet approves the line and the PPP. The MRTA tenders the civil works.",
           "opinion": {
-            "Others": 2,
+            "People's": 2,
+            "Others": 1,
             "Pheu Thai": 1
           },
           "effects": {
-            "capitalSpend": 0.04,
-            "executionBonus": 0.02,
-            "setSupport": 0.3
+            "capitalSpend": 0.01,
+            "approvalBoost": 1
           },
-          "flavour": "Someone's commute improves the day it opens.",
           "sets": [
-            "purple_line_south_open"
-          ]
+            "brown_line_approved"
+          ],
+          "flavour": "Tender documents by the end of the year. Nobody in the cabinet room will ride it before 2032."
+        },
+        {
+          "id": "defer",
+          "label": "Send it back until the expressway land is settled",
+          "body": "The MRTA and the expressway authority get another year to agree who builds where.",
+          "opinion": {
+            "Democrat": 1
+          },
+          "effects": {},
+          "passive": true,
+          "flavour": "Another year of studies. The buses along Nawamin stay full."
         }
       ]
     },
     {
-      "id": "orange_line_west",
-      "headline": "MRT Orange Line western section completes the corridor",
+      "id": "silver_grey_cabinet",
+      "headline": "The Silver and Grey lines reach cabinet",
       "trigger": {
         "type": "afterOption",
         "card": "__start__",
         "option": "__start__",
         "inQuarters": 1
       },
-      "scriptedQuarter": 15,
+      "scriptedQuarter": 9,
       "blocking": true,
-      "body": "Bang Khunnon to Thailand Cultural Centre opens, joining the two halves. Bangkok gets its first continuous east-west heavy rail spine, a decade and one Supreme Administrative Court case after approval.",
+      "body": "Two lines the BMA handed to the MRTA. The Silver Line is 19.7 kilometers of light rail from Bang Na to Suvarnabhumi, redesigned to run into the airport's terminal. The first phase of the Grey Line is a 16.3-kilometer monorail from Watcharaphon to Thong Lo, its environmental assessment already passed. Both would be gross-cost PPPs. Works start in 2030, after the election. The Silver Line would open in 2033.",
+      "options": [
+        {
+          "id": "both",
+          "label": "Approve both",
+          "body": "Cabinet approves both lines. Design and land purchase begin.",
+          "opinion": {
+            "People's": 2,
+            "Others": 1,
+            "Democrat": 1
+          },
+          "effects": {
+            "capitalSpend": 0.02,
+            "approvalBoost": 1
+          },
+          "sets": [
+            "silver_line_approved",
+            "grey_line_approved"
+          ],
+          "flavour": "Two more colors on the map, and two more decades of payments for them."
+        },
+        {
+          "id": "silver",
+          "label": "The airport line now, the Grey Line later",
+          "body": "Cabinet approves the Silver Line. The Grey Line goes back for another look.",
+          "opinion": {
+            "Others": 1,
+            "Democrat": 1
+          },
+          "effects": {
+            "capitalSpend": 0.01
+          },
+          "sets": [
+            "silver_line_approved"
+          ],
+          "flavour": "Bang Na gets its train to the airport, in 2033. Thong Lo waits."
+        },
+        {
+          "id": "defer",
+          "label": "Leave both for the next government",
+          "body": "Both lines go back to the MRTA.",
+          "opinion": {
+            "Democrat": 1
+          },
+          "effects": {},
+          "passive": true,
+          "flavour": "The studies are filed. They will need updating again."
+        }
+      ]
+    },
+    {
+      "id": "brown_line_works",
+      "headline": "Brown Line: piling starts on Ngamwongwan Road",
+      "trigger": {
+        "type": "flag",
+        "flag": "brown_line_approved",
+        "requiresFlag": "brown_line_approved"
+      },
+      "scriptedQuarter": 11,
+      "blocking": true,
+      "body": "The civil contract is signed and the first piers go in at Khae Rai. Three years of lane closures follow along Ngamwongwan, Kaset–Nawamin and Nawamin, for a line that opens after the next election.",
       "options": [
         {
           "id": "note",
-          "label": "Complete the corridor",
-          "body": "The full Orange Line runs end to end.",
+          "label": "Break ground",
+          "body": "Construction begins on the Brown Line.",
           "opinion": {
-            "Others": 3,
-            "Pheu Thai": 1,
-            "People's": 1
+            "Others": 1
           },
           "effects": {
-            "capitalSpend": 0.05,
-            "executionBonus": 0.03,
-            "fdiSignal": 0.04,
-            "setSupport": 0.5
+            "capitalSpend": 0.05
           },
-          "flavour": "Your last big ribbon, and clearly your predecessors'. Ridership finally makes sense with both halves running.",
           "sets": [
-            "orange_line_west_open"
-          ]
+            "brown_line_building"
+          ],
+          "flavour": "The traffic jams are yours now. The ribbon will be someone else's."
         }
       ]
     },
